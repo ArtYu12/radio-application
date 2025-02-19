@@ -12,6 +12,7 @@ struct MainS: View {
     var body: some View {
         if fetcher.isLoading {
             ProgressView()
+                .progressViewStyle(.circular)
         } else {
             TabView {
                 List(fetcher.efirs) { efir in
