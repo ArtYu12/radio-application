@@ -8,9 +8,9 @@ import SwiftUI
 struct EfirV: View
 {
     let efir: EfirM
-
+    
     @StateObject var radioPlayer = RadioPlayer.instance
-
+    
     var body: some View {
         ZStack {
             AsyncImage(url: efir.imageUrl)
