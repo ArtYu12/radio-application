@@ -1,6 +1,7 @@
 //
 //  EfirV.swift
 //  RadioSUI
+//
 //  Created by brfsu on 24.04.2024.
 //
 import SwiftUI
@@ -31,13 +32,7 @@ struct EfirV: View
                     .shadow(radius: 5)
                 
                 Spacer()
-                
-                Text(radioPlayer.efir == efir && radioPlayer.isPlaying ? "Pause" : "Play")
-                    .font(.headline)
-                    .padding()
-                    .foregroundColor(.white)
-                    .background(.green)
-                    .cornerRadius(10)
+
             }
             .padding(.bottom)
         }

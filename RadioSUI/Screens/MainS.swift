@@ -1,6 +1,7 @@
 //
-//  ContentView.swift
+//  RadioPlayer.swift
 //  RadioSUI
+//
 //  Created by brfsu on 24.04.2024.
 //
 import SwiftUI
@@ -8,45 +9,61 @@ import SwiftUI
 struct MainS: View {
     @StateObject var radioPlayer = RadioPlayer.instance
     @StateObject var fetcher = RadioFetcher.shared
-    @State var status = "Select radio station to play"
+    @State private var showingPlayer = false
     
     var body: some View {
         if fetcher.isLoading {
             ProgressView()
                 .progressViewStyle(.circular)
         } else {
-            if fetcher.efirs.count > 0 {
-                Button {
-                    playPause(efir: radioPlayer.efir)
-                } label: {
-                    Text(status)
-                }
-            }
-            TabView {
+            VStack {
                 if fetcher.efirs.count > 0 {
-                    List(fetcher.efirs) { efir in
-                        ZStack {
-                            EfirV(efir: efir)
-                                .listRowSeparator(.hidden)
-                                .cornerRadius(10)
-                                .overlay(
-                                    RoundedRectangle(cornerRadius: 10)
-                                        .stroke(efir.randomColor, lineWidth: 5)
-                                )
-                                .padding(.horizontal)
-                                .padding(.bottom)
-                                .onTapGesture {
-                                    playPause(efir: efir)
-                                }
-                            
-                            VStack {
-                                Spacer()
-                                HStack {
-                                    Spacer()
-                                    ButtonHeartV(efir: efir)
-                                        .padding()
-                                }
+                    Button {
+                        if radioPlayer.efir != nil {
+                            showingPlayer = true
+                        }
+                    } label: {
+                        if !radioPlayer.isPlaying {
+                            if radioPlayer.efir == nil {
+                                Text("Select radio station to play")
+                            } else {
+                                Text("Paused: \(radioPlayer.efir?.name ?? "Unknown")")
+                            }
+                        } else {
+                            Text("Playing: \(radioPlayer.efir?.name ?? "Unknown")")
+                        }
+                    }
+                }
+                
+                TabView {
+                    VStack {
+                        TextField("Search stations", text: $fetcher.searchText)
+                            .textFieldStyle(RoundedBorderTextFieldStyle())
+                            .padding()
+                        
+                        List(fetcher.filteredEfirs) { efir in
+                            ZStack {
+                                EfirV(efir: efir)
+                                    .listRowSeparator(.hidden)
+                                    .cornerRadius(10)
+                                    .overlay(
+                                        RoundedRectangle(cornerRadius: 10)
+                                            .stroke(efir.randomColor, lineWidth: 5)
+                                    )
+                                    .padding(.horizontal)
+                                    .padding(.bottom)
+                                    .onTapGesture {
+                                        playPause(efir: efir)
+                                    }
                                 
+                                VStack {
+                                    Spacer()
+                                    HStack {
+                                        Spacer()
+                                        ButtonHeartV(efir: efir, fetcher: fetcher)
+                                                    .padding()
+                                    }
+                                }
                             }
                         }
                     }
@@ -54,88 +71,98 @@ struct MainS: View {
                         Image(systemName: "antenna.radiowaves.left.and.right")
                         Text("Radios")
                     }
-                } else {
-                    Text("No available radios.")
-                }
-                
-                
-                if fetcher.favEfirs.count > 0 {
-                    List(fetcher.favEfirs) { efir in
-                        ZStack {
-                            EfirV(efir: efir)
-                                .listRowSeparator(.hidden)
-                                .cornerRadius(10)
-                                .overlay(
-                                    RoundedRectangle(cornerRadius: 10)
-                                        .stroke(efir.randomColor, lineWidth: 5)
-                                )
-                                .padding(.horizontal)
-                                .padding(.bottom)
-                                .onTapGesture {
-                                    playPause(efir: efir)
-                                }
-                            
-                            VStack {
-                                Spacer()
-                                HStack {
-                                    Spacer()
-                                    ButtonHeartV(efir: efir)
-                                        .padding()
+                    
+                    VStack {
+                        if fetcher.favEfirs.count > 0 {
+                            List(fetcher.favEfirs) { efir in
+                                ZStack {
+                                    EfirV(efir: efir)
+                                        .listRowSeparator(.hidden)
+                                        .cornerRadius(10)
+                                        .overlay(
+                                            RoundedRectangle(cornerRadius: 16)
+                                                .stroke(efir.randomColor, lineWidth: 5)
+                                        )
+                                        .padding(.horizontal)
+                                        .padding(.bottom)
+                                        .onTapGesture {
+                                            playPause(efir: efir)
+                                        }
+                                    
+                                    VStack {
+                                        Spacer()
+                                        HStack {
+                                            Spacer()
+                                            ButtonHeartV(efir: efir, fetcher: fetcher)
+                                                        .padding()
+                                        }
+                                    }
                                 }
                             }
+                        } else {
+                            Text("No favorites")
+                                .foregroundColor(.gray)
                         }
                     }
                     .tabItem {
                         Image(systemName: "heart")
                         Text("Favorites")
                     }
+                    
+                    VStack {
+                        if fetcher.recentEfirs.count > 0 {
+                            List(fetcher.recentEfirs) { efir in
+                                ZStack {
+                                    EfirV(efir: efir)
+                                        .listRowSeparator(.hidden)
+                                        .cornerRadius(10)
+                                        .overlay(
+                                            RoundedRectangle(cornerRadius: 10)
+                                                .stroke(efir.randomColor, lineWidth: 5)
+                                        )
+                                        .padding(.horizontal)
+                                        .padding(.bottom)
+                                        .onTapGesture {}
+                                    
+                                    VStack {
+                                        Spacer()
+                                        HStack {
+                                            Spacer()
+                                            ButtonHeartV(efir: efir, fetcher: fetcher)
+                                                        .padding()
+                                        }
+                                    }
+                                }
+                            }
+                        } else {
+                            Text("No recent stations")
+                                .foregroundColor(.gray)
+                        }
+                    }
+                    .tabItem {
+                        Image(systemName: "clock")
+                        Text("Recent")
+                    }
+                }
+            }
+            .sheet(isPresented: $showingPlayer) {
+                PlayerView()
+            }
+            .onChange(of: radioPlayer.efir) { _ in
+                if radioPlayer.efir != nil {
+                    showingPlayer = true
                 }
             }
         }
     }
-    
     
     private func playPause(efir: EfirM?) {
         if let efir = efir {
-            if efir != radioPlayer.efir {
+            if efir.name != radioPlayer.efir?.name {
                 radioPlayer.initPlayer(url: efir.streamUrl)
                 radioPlayer.play(efir)
-                status = "Playing: \(efir.name)"
-            } else {
-                if !radioPlayer.isPlaying {
-                    radioPlayer.play(efir)
-                    status = "Playing: \(efir.name)"
-                } else {
-                    radioPlayer.stop()
-                    status = "Paused: \(efir.name)"
-                }
             }
-        }
-    }
-    
-    
-    @ViewBuilder func ButtonHeartV(efir: EfirM) -> some View {
-        Button(action: {
-            withAnimation {
-                if fetcher.favEfirs.contains(efir) {
-                    fetcher.favDel(efir: efir)
-//                    fetcher.favEfirs.removeAll() { $0 == efir }
-                } else {
-                    fetcher.favAdd(efir: efir)
-//                    fetcher.favEfirs.append(efir)
-                }
-                fetcher.saveFavourites(fetcher.favEfirs)
-            }
-        }) {
-            Image(systemName: fetcher.favEfirs.contains(efir) ? "heart.fill" : "heart")
-                .resizable()
-                .scaledToFit()
-                .frame(width: 35, height: 35)
-                .padding()
-                .foregroundColor(fetcher.favEfirs.contains(efir) ? .red : .brown)
-                .background(Circle().fill(Color.white))
-                .shadow(radius: 3)
-                .accessibility(label: Text(fetcher.favEfirs.contains(efir) ? "Remove from favourites" : "Add into favourites"))
+            showingPlayer = true
         }
     }
 }

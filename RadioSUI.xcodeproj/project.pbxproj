@@ -14,6 +14,8 @@
 		37C3C44D2BD8F98A00E63036 /* EfirM.swift in Sources */ = {isa = PBXBuildFile; fileRef = 37C3C44C2BD8F98A00E63036 /* EfirM.swift */; };
 		37C3C44F2BD907C200E63036 /* EfirV.swift in Sources */ = {isa = PBXBuildFile; fileRef = 37C3C44E2BD907C200E63036 /* EfirV.swift */; };
 		37D2A5B12BD90C3D00F23FAE /* RadioPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 37D2A5B02BD90C3D00F23FAE /* RadioPlayer.swift */; };
+		BA9770D72EC511EE00F49A01 /* PlayerV.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA9770D62EC511EE00F49A01 /* PlayerV.swift */; };
+		BA9770D92EC5217500F49A01 /* ButtonHeartV.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA9770D82EC5217500F49A01 /* ButtonHeartV.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -26,6 +28,8 @@
 		37C3C44C2BD8F98A00E63036 /* EfirM.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EfirM.swift; sourceTree = "<group>"; };
 		37C3C44E2BD907C200E63036 /* EfirV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EfirV.swift; sourceTree = "<group>"; };
 		37D2A5B02BD90C3D00F23FAE /* RadioPlayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RadioPlayer.swift; sourceTree = "<group>"; };
+		BA9770D62EC511EE00F49A01 /* PlayerV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayerV.swift; sourceTree = "<group>"; };
+		BA9770D82EC5217500F49A01 /* ButtonHeartV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ButtonHeartV.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -89,6 +93,8 @@
 			isa = PBXGroup;
 			children = (
 				37C3C44E2BD907C200E63036 /* EfirV.swift */,
+				BA9770D62EC511EE00F49A01 /* PlayerV.swift */,
+				BA9770D82EC5217500F49A01 /* ButtonHeartV.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -182,9 +188,11 @@
 				37C3C44D2BD8F98A00E63036 /* EfirM.swift in Sources */,
 				37D2A5B12BD90C3D00F23FAE /* RadioPlayer.swift in Sources */,
 				37C3C44A2BD8F90200E63036 /* RadioFetcher.swift in Sources */,
+				BA9770D92EC5217500F49A01 /* ButtonHeartV.swift in Sources */,
 				37C3C4362BD8F4A300E63036 /* MainS.swift in Sources */,
 				37C3C44F2BD907C200E63036 /* EfirV.swift in Sources */,
 				37C3C4342BD8F4A300E63036 /* RadioSUIApp.swift in Sources */,
+				BA9770D72EC511EE00F49A01 /* PlayerV.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
